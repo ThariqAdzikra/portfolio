@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import './Welcome.css';
 
@@ -239,7 +240,7 @@ const Welcome = () => {
                         transitionDelay: '800ms',
                     }}
                 >
-                    <a href="/projects"
+                    <Link to="/projects"
                         className="group w-48 h-12 rounded-xl font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
                         style={{
                             background: 'var(--text-primary)',
@@ -247,8 +248,8 @@ const Welcome = () => {
                         }}
                     >
                         {t.welcome.exploreBtn}
-                    </a>
-                    <a href="/contact"
+                    </Link>
+                    <Link to="/contact"
                         className="group w-48 h-12 rounded-xl font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center"
                         style={{
                             border: '1px solid var(--border-hover)',
@@ -265,7 +266,7 @@ const Welcome = () => {
                         }}
                     >
                         {t.welcome.contactBtn}
-                    </a>
+                    </Link>
                 </div>
             </div>
 
