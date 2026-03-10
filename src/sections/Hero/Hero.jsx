@@ -12,15 +12,15 @@ const Hero = () => {
             <div className="container hero-content">
                 <div className="hero-text">
                     <p className="hero-greeting">Hello, I'm</p>
-                    
+
                     {/* Video Masked Text - THARIQ (MAIN FOCUS) */}
                     <div className="video-mask-container">
                         <div className="video-mask-wrapper">
-                            <video 
+                            <video
                                 className="mask-video"
-                                autoPlay 
-                                muted 
-                                loop 
+                                autoPlay
+                                muted
+                                loop
                                 playsInline
                             >
                                 <source src="/pasfoto/masking.mp4" type="video/mp4" />
@@ -28,9 +28,11 @@ const Hero = () => {
                             <h1 className="video-masked-text">THARIQ</h1>
                         </div>
                         {/* Monochrome Portrait Overlay */}
-                        <img 
-                            src="/pasfoto/thariq2.png" 
-                            alt="Thariq Portrait" 
+                        <img
+                            src="/pasfoto/thariq2.webp"
+                            alt="Thariq Portrait"
+                            loading="lazy"
+                            decoding="async"
                             className="hero-portrait"
                         />
                     </div>

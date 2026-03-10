@@ -37,20 +37,29 @@ const Particles = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const resize = () => {
+    let cacheW = 0, cacheH = 0;
+
+    const updateDimensions = () => {
+      // Use parentElement for full coverage checking
+      const parent = canvas.parentElement || document.body;
+      const rect = parent.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+
+      cacheW = rect.width;
+      cacheH = rect.height;
+
+      canvas.width = cacheW * dpr;
+      canvas.height = cacheH * dpr;
       ctx.scale(dpr, dpr);
-      particlesRef.current = initParticles(rect.width, rect.height);
+
+      particlesRef.current = initParticles(cacheW, cacheH);
     };
 
     const handleMouseMove = (e) => {
-      const rect = canvas.getBoundingClientRect();
+      // Use offsetX/offsetY to completely avoid querying layout on mouse move
       mouseRef.current = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
+        x: e.offsetX,
+        y: e.offsetY,
       };
     };
 
@@ -58,15 +67,21 @@ const Particles = ({
       mouseRef.current = { x: null, y: null };
     };
 
-    resize();
-    window.addEventListener('resize', resize);
+    const ro = new ResizeObserver(updateDimensions);
+    if (canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    } else {
+      window.addEventListener('resize', updateDimensions);
+    }
+    updateDimensions();
+
     canvas.addEventListener('mousemove', handleMouseMove);
     canvas.addEventListener('mouseleave', handleMouseLeave);
 
     const animate = () => {
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      // Use cached dimensions to completely eliminate layout thrashing
+      const w = cacheW;
+      const h = cacheH;
 
       ctx.clearRect(0, 0, w, h);
 
@@ -136,7 +151,8 @@ const Particles = ({
     animate();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      ro.disconnect();
+      window.removeEventListener('resize', updateDimensions);
       canvas.removeEventListener('mousemove', handleMouseMove);
       canvas.removeEventListener('mouseleave', handleMouseLeave);
       if (animationRef.current) {

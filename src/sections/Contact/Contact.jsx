@@ -15,24 +15,24 @@ const Contact = () => {
     ];
 
     const socialLinks = [
-        { icon: Github, href: 'https://github.com/thariqadzikra', label: 'GitHub', color: '#94a3b8' },
-        { icon: Linkedin, href: 'https://linkedin.com/in/thariqadzikra', label: 'LinkedIn', color: '#94a3b8' },
-        { icon: Instagram, href: 'https://instagram.com/thariqadzikra', label: 'Instagram', color: '#94a3b8' },
+        { icon: Github, href: 'https://github.com/ThariqAdzikra', label: 'GitHub', color: '#94a3b8' },
+        { icon: Linkedin, href: 'https://www.linkedin.com/in/thariqadzikra/', label: 'LinkedIn', color: '#94a3b8' },
+        { icon: Instagram, href: 'https://www.instagram.com/thrqdz_/', label: 'Instagram', color: '#94a3b8' },
     ];
 
     return (
         <section id="contact" className="min-h-screen py-20 relative overflow-hidden" style={{ background: 'var(--bg-primary)' }}>
             {/* Decorative backgrounds */}
-            <div 
+            <div
                 className="absolute top-0 left-0 w-[600px] h-[600px] rounded-full opacity-30"
-                style={{ 
+                style={{
                     background: 'radial-gradient(circle, rgba(148, 163, 184, 0.08) 0%, transparent 70%)',
                     transform: 'translate(-50%, -50%)'
                 }}
             />
-            <div 
+            <div
                 className="absolute bottom-0 right-0 w-[500px] h-[500px] rounded-full opacity-20"
-                style={{ 
+                style={{
                     background: 'radial-gradient(circle, rgba(148, 163, 184, 0.06) 0%, transparent 70%)',
                     transform: 'translate(30%, 30%)'
                 }}
@@ -42,15 +42,15 @@ const Contact = () => {
                 {/* Header */}
                 <ScrollReveal animation="fade-up">
                     <div className="text-center mb-16">
-                        <h1 
+                        <h1
                             className="text-4xl md:text-6xl font-black mb-6"
-                            style={{ 
+                            style={{
                                 fontFamily: "'Space Grotesk', sans-serif",
                                 color: 'var(--text-primary)'
                             }}
                         >
                             {t.contact.title}{' '}
-                            <span style={{ 
+                            <span style={{
                                 background: 'var(--gradient-primary)',
                                 WebkitBackgroundClip: 'text',
                                 WebkitTextFillColor: 'transparent'
@@ -66,14 +66,14 @@ const Contact = () => {
 
                 {/* Main Content */}
                 <div className="grid lg:grid-cols-5 gap-10 items-start">
-                    
+
                     {/* Left Column - Contact Info */}
                     <ScrollReveal animation="fade-right" className="lg:col-span-2">
                         <div className="space-y-6">
                             {/* Status Card */}
-                            <div 
+                            <div
                                 className="p-6 rounded-3xl"
-                                style={{ 
+                                style={{
                                     background: 'var(--bg-card)',
                                     border: '1px solid var(--border-color)',
                                     boxShadow: '0 20px 60px -20px rgba(0, 0, 0, 0.3)'
@@ -99,16 +99,16 @@ const Contact = () => {
                                     const Icon = item.icon;
                                     const Wrapper = item.link ? 'a' : 'div';
                                     return (
-                                        <Wrapper 
-                                            key={i} 
+                                        <Wrapper
+                                            key={i}
                                             href={item.link || undefined}
                                             className={`group flex items-center gap-4 p-5 rounded-2xl transition-all duration-300 ${item.link ? 'hover:translate-x-2 cursor-pointer' : ''}`}
-                                            style={{ 
+                                            style={{
                                                 background: 'var(--bg-card)',
                                                 border: '1px solid var(--border-color)'
                                             }}
                                         >
-                                            <div 
+                                            <div
                                                 className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform group-hover:scale-110"
                                                 style={{ background: 'var(--gradient-primary)' }}
                                             >
@@ -142,7 +142,7 @@ const Contact = () => {
                                                 target="_blank"
                                                 rel="noopener noreferrer"
                                                 className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 hover:scale-110 hover:-translate-y-1"
-                                                style={{ 
+                                                style={{
                                                     background: 'var(--bg-card)',
                                                     border: '1px solid var(--border-color)'
                                                 }}
@@ -167,15 +167,15 @@ const Contact = () => {
                     {/* Right Column - Form */}
                     <ScrollReveal animation="fade-left" delay={1} className="lg:col-span-3">
                         {state.succeeded ? (
-                            <div 
+                            <div
                                 className="p-10 rounded-3xl text-center"
-                                style={{ 
+                                style={{
                                     background: 'var(--bg-card)',
                                     border: '1px solid var(--border-color)',
                                     boxShadow: '0 30px 80px -20px rgba(0, 0, 0, 0.3)'
                                 }}
                             >
-                                <div 
+                                <div
                                     className="w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-8"
                                     style={{ background: 'rgba(16, 185, 129, 0.1)' }}
                                 >
@@ -189,10 +189,10 @@ const Contact = () => {
                                 </p>
                             </div>
                         ) : (
-                            <form 
-                                onSubmit={handleSubmit} 
+                            <form
+                                onSubmit={handleSubmit}
                                 className="p-8 md:p-10 rounded-3xl"
-                                style={{ 
+                                style={{
                                     background: 'var(--bg-card)',
                                     border: '1px solid var(--border-color)',
                                     boxShadow: '0 30px 80px -20px rgba(0, 0, 0, 0.3)'
@@ -207,19 +207,19 @@ const Contact = () => {
                                         <label htmlFor="name" className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                                             {t.contact.form.name}
                                         </label>
-                                        <input 
+                                        <input
                                             id="name"
-                                            type="text" 
+                                            type="text"
                                             name="name"
                                             placeholder="Nama lengkap Anda"
                                             required
                                             className="w-full px-5 py-4 rounded-xl outline-none transition-all duration-200 focus:ring-2 text-sm"
-                                            style={{ 
+                                            style={{
                                                 background: 'var(--bg-tertiary)',
                                                 border: '1px solid var(--border-color)',
                                                 color: 'var(--text-primary)',
                                                 '--tw-ring-color': 'var(--accent-primary)'
-                                            }} 
+                                            }}
                                         />
                                         <ValidationError prefix="Name" field="name" errors={state.errors} className="text-red-400 text-xs mt-1" />
                                     </div>
@@ -227,18 +227,18 @@ const Contact = () => {
                                         <label htmlFor="email" className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                                             {t.contact.form.email}
                                         </label>
-                                        <input 
+                                        <input
                                             id="email"
-                                            type="email" 
+                                            type="email"
                                             name="email"
                                             placeholder="email@example.com"
                                             required
                                             className="w-full px-5 py-4 rounded-xl outline-none transition-all duration-200 focus:ring-2 text-sm"
-                                            style={{ 
+                                            style={{
                                                 background: 'var(--bg-tertiary)',
                                                 border: '1px solid var(--border-color)',
                                                 color: 'var(--text-primary)'
-                                            }} 
+                                            }}
                                         />
                                         <ValidationError prefix="Email" field="email" errors={state.errors} className="text-red-400 text-xs mt-1" />
                                     </div>
@@ -248,18 +248,18 @@ const Contact = () => {
                                     <label htmlFor="subject" className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                                         {t.contact.form.subject}
                                     </label>
-                                    <input 
+                                    <input
                                         id="subject"
-                                        type="text" 
+                                        type="text"
                                         name="subject"
                                         placeholder={t.contact.form.subjectPlaceholder || 'Subjek pesan Anda'}
                                         required
                                         className="w-full px-5 py-4 rounded-xl outline-none transition-all duration-200 focus:ring-2 text-sm"
-                                        style={{ 
+                                        style={{
                                             background: 'var(--bg-tertiary)',
                                             border: '1px solid var(--border-color)',
                                             color: 'var(--text-primary)'
-                                        }} 
+                                        }}
                                     />
                                     <ValidationError prefix="Subject" field="subject" errors={state.errors} className="text-red-400 text-xs mt-1" />
                                 </div>
@@ -268,27 +268,27 @@ const Contact = () => {
                                     <label htmlFor="message" className="block text-sm font-semibold mb-2" style={{ color: 'var(--text-primary)' }}>
                                         {t.contact.form.message}
                                     </label>
-                                    <textarea 
+                                    <textarea
                                         id="message"
                                         name="message"
-                                        rows="6" 
+                                        rows="6"
                                         placeholder={t.contact.form.messagePlaceholder || 'Tulis pesan Anda di sini...'}
                                         required
                                         className="w-full px-5 py-4 rounded-xl outline-none transition-all duration-200 resize-none focus:ring-2 text-sm"
-                                        style={{ 
+                                        style={{
                                             background: 'var(--bg-tertiary)',
                                             border: '1px solid var(--border-color)',
                                             color: 'var(--text-primary)'
-                                        }} 
+                                        }}
                                     />
                                     <ValidationError prefix="Message" field="message" errors={state.errors} className="text-red-400 text-xs mt-1" />
                                 </div>
 
-                                <button 
-                                    type="submit" 
+                                <button
+                                    type="submit"
                                     disabled={state.submitting}
                                     className="w-full py-4 rounded-xl font-bold flex items-center justify-center gap-3 text-white transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
-                                    style={{ 
+                                    style={{
                                         background: 'var(--gradient-primary)',
                                         boxShadow: '0 15px 50px rgba(148, 163, 184, 0.2)'
                                     }}

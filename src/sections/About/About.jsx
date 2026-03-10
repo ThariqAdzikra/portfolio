@@ -17,36 +17,38 @@ const About = () => {
         <section id="about" className="min-h-screen flex items-center py-24" style={{ background: 'var(--bg-section-1)' }}>
             <div className="w-full max-w-6xl mx-auto px-6">
                 <div className="grid lg:grid-cols-2 gap-16 items-center">
-                    
+
                     {/* Left - Photo Area */}
                     <ScrollReveal animation="fade-right">
                         <div className="relative flex justify-center">
                             {/* Background glow */}
                             <div className="absolute inset-0 flex items-center justify-center">
                                 <div className="w-[280px] h-[280px] rounded-full"
-                                    style={{ 
+                                    style={{
                                         background: 'radial-gradient(circle, rgba(148, 163, 184, 0.06) 0%, transparent 70%)'
                                     }} />
                             </div>
-                            
+
                             {/* Photo Container with Star Border */}
                             <div className="relative">
                                 <TiltCard className="relative z-10" maxRotation={10} scale={1.02}>
-                                    <StarBorder 
-                                        color="#94a3b8" 
-                                        speed={4} 
+                                    <StarBorder
+                                        color="#94a3b8"
+                                        speed={4}
                                         borderWidth={2}
                                         borderRadius={24}
                                     >
                                         {/* Main Photo */}
                                         <div className="relative w-[240px] md:w-[300px] h-[300px] md:h-[380px] rounded-3xl overflow-hidden"
-                                            style={{ 
+                                            style={{
                                                 background: 'linear-gradient(180deg, var(--bg-card) 0%, var(--bg-tertiary) 100%)',
                                                 boxShadow: '0 25px 80px -20px rgba(0, 0, 0, 0.5)'
                                             }}>
-                                            <img 
-                                                src="/pasfoto/fotothariq.png" 
-                                                alt="Thariq Adzikra" 
+                                            <img
+                                                src="/pasfoto/fotothariq.webp"
+                                                alt="Thariq Adzikra"
+                                                loading="lazy"
+                                                decoding="async"
                                                 className="w-full h-full object-cover object-top"
                                             />
                                             {/* Gradient overlay at bottom */}
@@ -57,14 +59,14 @@ const About = () => {
 
                                     {/* Floating Stats Card */}
                                     <div className="absolute -right-8 bottom-12 p-4 rounded-2xl backdrop-blur-xl"
-                                        style={{ 
+                                        style={{
                                             transform: 'translateZ(30px)',
                                             background: 'var(--bg-card)',
                                             border: '1px solid var(--border-color)',
                                             boxShadow: '0 20px 40px -10px rgba(0, 0, 0, 0.4)'
                                         }}>
                                         <div className="text-center">
-                                            <div className="text-3xl font-black" style={{ 
+                                            <div className="text-3xl font-black" style={{
                                                 background: 'var(--gradient-primary)',
                                                 WebkitBackgroundClip: 'text',
                                                 WebkitTextFillColor: 'transparent'
@@ -72,12 +74,12 @@ const About = () => {
                                             <div className="text-xs font-medium" style={{ color: 'var(--text-muted)' }}>{t.about.yearsExp}</div>
                                         </div>
                                     </div>
-                                    
+
                                     {/* Decorative element */}
                                     <div className="absolute -left-4 top-8 w-8 h-8 rounded-lg flex items-center justify-center"
-                                        style={{ 
+                                        style={{
                                             transform: 'translateZ(20px)',
-                                            background: 'var(--gradient-primary)' 
+                                            background: 'var(--gradient-primary)'
                                         }}>
                                         <Code2 size={16} className="text-white" />
                                     </div>
@@ -105,7 +107,7 @@ const About = () => {
                             <h2 className="text-2xl md:text-5xl font-black mb-6 leading-tight"
                                 style={{ color: 'var(--text-primary)', fontFamily: "'Space Grotesk', sans-serif" }}>
                                 {t.about.title}
-                                <span className="block" style={{ 
+                                <span className="block" style={{
                                     background: 'var(--gradient-primary)',
                                     WebkitBackgroundClip: 'text',
                                     WebkitTextFillColor: 'transparent'
@@ -118,7 +120,7 @@ const About = () => {
                             <div className="space-y-4 mb-8">
                                 <p className="text-sm md:text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
                                     {t.about.description1}{' '}
-                                    <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}> {t.about.passion1}</span>, 
+                                    <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}> {t.about.passion1}</span>,
                                     <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}> {t.about.passion2}</span>, {t.welcome.and}{' '}
                                     <span style={{ color: 'var(--accent-primary)', fontWeight: 'bold' }}> {t.about.passion3}</span>.
                                 </p>

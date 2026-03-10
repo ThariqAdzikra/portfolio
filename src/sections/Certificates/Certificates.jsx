@@ -14,14 +14,14 @@ const Certificates = () => {
 
     // Construct image paths dynamically
     const certificates = t.certificates.data.map(cert => {
-        const images = Array.from({ length: cert.count }, (_, i) => 
-            `/sertifikat/${cert.folder}/${cert.folder}-${i + 1}.png`
+        const images = Array.from({ length: cert.count }, (_, i) =>
+            `/sertifikat/${cert.folder}/${cert.folder}-${i + 1}.webp`
         );
-        
+
         return {
             ...cert,
             images,
-            credentialUrl: '#' 
+            credentialUrl: '#'
         };
     });
 
@@ -94,19 +94,19 @@ const Certificates = () => {
                     <div ref={carouselRef} className="flex gap-5 overflow-x-auto overflow-y-hidden pb-4 scrollbar-hide" style={{ scrollbarWidth: 'none', overscrollBehaviorX: 'contain' }}>
                         {certificates.map((cert, index) => (
                             <ScrollReveal key={cert.id} animation="fade-up" delay={Math.min(index + 1, 3)}>
-                                <div 
+                                <div
                                     onClick={() => setSelectedCert(cert)}
                                     className="group w-[300px] h-[340px] flex-shrink-0 p-6 rounded-2xl transition-all duration-300 hover:-translate-y-2 hover:shadow-xl cursor-pointer relative overflow-hidden flex flex-col"
                                     style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
-                                    
+
                                     {/* Top Line Accent */}
                                     <div className="absolute top-0 left-0 right-0 h-1" style={{ background: 'var(--gradient-primary)' }} />
 
                                     {/* Thumbnail Preview */}
                                     <div className="w-full h-[160px] rounded-xl overflow-hidden mb-4 relative"
                                         style={{ background: 'var(--bg-tertiary)' }}>
-                                        <img 
-                                            src={cert.images[0]} 
+                                        <img
+                                            src={cert.images[0]}
                                             alt={cert.title}
                                             className="w-full h-full object-cover transition-transform duration-500"
                                             loading="lazy"
@@ -118,13 +118,13 @@ const Certificates = () => {
                                     <h3 className="text-lg font-bold leading-tight line-clamp-2 mb-2 flex-1" style={{ color: 'var(--text-primary)', fontFamily: "'Space Grotesk', sans-serif" }}>
                                         {cert.title}
                                     </h3>
-                                    
+
                                     <div className="mt-auto">
                                         <div className="flex items-center gap-2 mb-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
                                             <Building2 size={14} style={{ color: 'var(--accent-primary)' }} />
                                             <span className="truncate">{cert.issuer}</span>
                                         </div>
-                                        
+
                                         <div className="flex items-center justify-between">
                                             <div className="flex items-center gap-2 text-sm" style={{ color: 'var(--text-muted)' }}>
                                                 <Calendar size={14} />
@@ -152,23 +152,23 @@ const Certificates = () => {
                     {selectedCert && (
                         <div className="flex flex-col md:flex-row h-[80vh] md:h-auto overflow-hidden">
                             {/* Left - Image Gallery */}
-                            <div className="md:w-[60%] p-6 flex flex-col items-center justify-center bg-black/20" 
+                            <div className="md:w-[60%] p-6 flex flex-col items-center justify-center bg-black/20"
                                 style={{ background: 'var(--bg-tertiary)' }}>
-                                
+
                                 {/* Main Image Container */}
                                 <div className="w-full relative flex-1 min-h-0 flex items-center justify-center mb-4">
                                     <div className="relative max-w-full max-h-full rounded-lg overflow-hidden shadow-2xl">
-                                        <img 
-                                            src={selectedCert.images[activeImage]} 
+                                        <img
+                                            src={selectedCert.images[activeImage]}
                                             alt={`${selectedCert.title} - View ${activeImage + 1}`}
                                             className="max-w-full max-h-[50vh] md:max-h-[60vh] object-contain"
                                         />
                                     </div>
-                                    
+
                                     {/* Navigation Arrows for Multiple Images */}
                                     {selectedCert.images.length > 1 && (
                                         <>
-                                            <button 
+                                            <button
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     setActiveImage(prev => prev > 0 ? prev - 1 : selectedCert.images.length - 1);
@@ -177,7 +177,7 @@ const Certificates = () => {
                                             >
                                                 <ChevronLeft size={24} />
                                             </button>
-                                            <button 
+                                            <button
                                                 onClick={(e) => {
                                                     e.stopPropagation();
                                                     setActiveImage(prev => prev < selectedCert.images.length - 1 ? prev + 1 : 0);
@@ -189,7 +189,7 @@ const Certificates = () => {
                                         </>
                                     )}
                                 </div>
-                                
+
                                 {/* Thumbnails - Only show if > 1 image */}
                                 {selectedCert.images.length > 1 && (
                                     <div className="flex gap-3 overflow-x-auto max-w-full pb-2 scrollbar-hide">
@@ -197,14 +197,13 @@ const Certificates = () => {
                                             <button
                                                 key={i}
                                                 onClick={() => setActiveImage(i)}
-                                                className={`relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden border-2 transition-all ${
-                                                    activeImage === i 
-                                                        ? 'border-[var(--accent-primary)] opacity-100 scale-105' 
+                                                className={`relative w-16 h-16 flex-shrink-0 rounded-lg overflow-hidden border-2 transition-all ${activeImage === i
+                                                        ? 'border-[var(--accent-primary)] opacity-100 scale-105'
                                                         : 'border-transparent opacity-60 hover:opacity-100 hover:scale-105'
-                                                }`}
+                                                    }`}
                                             >
-                                                <img 
-                                                    src={img} 
+                                                <img
+                                                    src={img}
                                                     alt={`Thumbnail ${i + 1}`}
                                                     className="w-full h-full object-cover"
                                                 />
@@ -213,18 +212,18 @@ const Certificates = () => {
                                     </div>
                                 )}
                             </div>
-                            
+
                             {/* Right - Content */}
                             <div className="md:w-[40%] p-8 overflow-y-auto custom-scrollbar" style={{ background: 'var(--bg-tertiary)' }}>
                                 <div className="flex items-center gap-2 mb-4">
                                     <Award size={24} style={{ color: 'var(--accent-primary)' }} />
                                     <span className="text-sm font-bold uppercase tracking-wider" style={{ color: 'var(--accent-primary)' }}>{t.certificates.modalTitle}</span>
                                 </div>
-                                
+
                                 <h3 className="text-2xl font-black mb-4" style={{ color: 'var(--text-primary)', fontFamily: "'Space Grotesk', sans-serif" }}>
                                     {selectedCert.title}
                                 </h3>
-                                
+
                                 <div className="space-y-4 mb-8">
                                     <div className="flex items-center gap-3 p-3 rounded-xl" style={{ background: 'var(--bg-card)', border: '1px solid var(--border-color)' }}>
                                         <div className="w-10 h-10 rounded-lg flex items-center justify-center" style={{ background: 'var(--bg-tertiary)' }}>
@@ -245,7 +244,7 @@ const Certificates = () => {
                                         </div>
                                     </div>
                                 </div>
-                                
+
                                 <p className="text-base leading-relaxed mb-8" style={{ color: 'var(--text-secondary)' }}>
                                     {selectedCert.desc}
                                 </p>
