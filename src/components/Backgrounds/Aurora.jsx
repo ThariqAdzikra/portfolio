@@ -1,6 +1,6 @@
 import { useEffect, useRef, useMemo } from 'react';
 
-const Aurora = ({ 
+const Aurora = ({
   colorStops = ['#64748b', '#94a3b8', '#cbd5e1', '#94a3b8'],
   speed = 0.5,
   blur = 80,
@@ -20,24 +20,35 @@ const Aurora = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    const resize = () => {
+    let cacheW = 0, cacheH = 0;
+
+    const updateDimensions = () => {
+      const parent = canvas.parentElement || document.body;
+      const rect = parent.getBoundingClientRect();
       const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
+
+      cacheW = rect.width;
+      cacheH = rect.height;
+
+      canvas.width = cacheW * dpr;
+      canvas.height = cacheH * dpr;
       ctx.scale(dpr, dpr);
     };
 
-    resize();
-    window.addEventListener('resize', resize);
+    const ro = new ResizeObserver(updateDimensions);
+    if (canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    } else {
+      window.addEventListener('resize', updateDimensions);
+    }
+    updateDimensions();
 
     const animate = () => {
       timeRef.current += 0.01 * speed;
       const t = timeRef.current;
 
-      const rect = canvas.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+      const w = cacheW;
+      const h = cacheH;
 
       // Clear canvas
       ctx.clearRect(0, 0, w, h);
@@ -65,7 +76,8 @@ const Aurora = ({
     animate();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      ro.disconnect();
+      window.removeEventListener('resize', updateDimensions);
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }

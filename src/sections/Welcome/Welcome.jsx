@@ -29,67 +29,71 @@ const Welcome = () => {
         const ctx = canvas.getContext('2d');
         let animationId;
 
-        const draw = () => {
-            // Continue animation regardless of video state
-            // Video has loop attribute, so it will restart automatically
-            
-            // Set canvas size dynamically
+        // Cache dimensions — only update on resize, NOT inside rAF
+        let cacheW = 0, cacheH = 0, cacheDpr = 1;
+        let cacheFont = '';
+        let cacheTextX = 0, cacheTextY = 0;
+
+        const updateDimensions = () => {
             const rect = canvas.parentElement.getBoundingClientRect();
-            const dpr = window.devicePixelRatio || 1;
-            canvas.width = rect.width * dpr;
-            canvas.height = rect.height * dpr;
-            canvas.style.width = rect.width + 'px';
-            canvas.style.height = rect.height + 'px';
-            ctx.scale(dpr, dpr);
+            cacheDpr = window.devicePixelRatio || 1;
+            cacheW = rect.width;
+            cacheH = rect.height;
 
-            // Clear canvas
-            ctx.clearRect(0, 0, rect.width, rect.height);
+            // Resize canvas — only done here, never in rAF
+            canvas.width = cacheW * cacheDpr;
+            canvas.height = cacheH * cacheDpr;
+            canvas.style.width = cacheW + 'px';
+            canvas.style.height = cacheH + 'px';
+            ctx.scale(cacheDpr, cacheDpr);
 
-            // Only draw if video is ready
+            // Cache font and text position
+            const isMobile = cacheW < 500;
+            const isTablet = cacheW < 768;
+            const fontSize = isMobile ? cacheW * 0.22 : isTablet ? cacheW * 0.28 : cacheW * 0.18;
+            cacheFont = `900 ${fontSize}px 'Space Grotesk', sans-serif`;
+            cacheTextX = cacheW / 2;
+            cacheTextY = cacheH / 2;
+        };
+
+        // Use ResizeObserver instead of calling getBoundingClientRect in rAF
+        const ro = new ResizeObserver(updateDimensions);
+        ro.observe(canvas.parentElement);
+        updateDimensions(); // initial
+
+        const draw = () => {
+            // Use cached dimensions — NO getBoundingClientRect calls here
+            ctx.clearRect(0, 0, cacheW, cacheH);
+
             if (video.readyState >= 2) {
-                // Set compositing mode
                 ctx.globalCompositeOperation = 'source-over';
 
-                // Draw video stretched to fill canvas
+                // Use cached dimensions for video scaling
                 const videoAspect = video.videoWidth / video.videoHeight;
-                const canvasAspect = rect.width / rect.height;
+                const canvasAspect = cacheW / cacheH;
                 let drawWidth, drawHeight, drawX, drawY;
 
                 if (videoAspect > canvasAspect) {
-                    drawHeight = rect.height;
+                    drawHeight = cacheH;
                     drawWidth = drawHeight * videoAspect;
-                    drawX = (rect.width - drawWidth) / 2;
+                    drawX = (cacheW - drawWidth) / 2;
                     drawY = 0;
                 } else {
-                    drawWidth = rect.width;
+                    drawWidth = cacheW;
                     drawHeight = drawWidth / videoAspect;
                     drawX = 0;
-                    drawY = (rect.height - drawHeight) / 2;
+                    drawY = (cacheH - drawHeight) / 2;
                 }
 
                 ctx.drawImage(video, drawX, drawY, drawWidth, drawHeight);
 
-                // Apply text as mask using 'destination-in' compositing
+                // Use cached font and text position
                 ctx.globalCompositeOperation = 'destination-in';
-                
-                // Calculate GIANT responsive font size - THARIQ as THE main focus
-                const isMobile = rect.width < 500;
-                const isTablet = rect.width < 768;
-                let fontSize;
-                if (isMobile) {
-                    fontSize = rect.width * 0.22; // Bigger for mobile
-                } else if (isTablet) {
-                    fontSize = rect.width * 0.28; // Bigger for tablet
-                } else {
-                    // GIANT size for desktop - THARIQ dominates the screen
-                    fontSize = rect.width * 0.18; // Proportional to full width
-                }
-                // Use 900 weight (Black) for maximum thickness
-                ctx.font = `900 ${fontSize}px 'Space Grotesk', sans-serif`;
+                ctx.font = cacheFont;
                 ctx.textAlign = 'center';
                 ctx.textBaseline = 'middle';
                 ctx.fillStyle = 'black';
-                ctx.fillText('THARIQ', rect.width / 2, rect.height / 2);
+                ctx.fillText('THARIQ', cacheTextX, cacheTextY);
             }
 
             animationId = requestAnimationFrame(draw);
@@ -100,13 +104,13 @@ const Welcome = () => {
 
         // Also handle video play event for initial load
         const handleCanPlay = () => {
-            video.play().catch(() => {});
+            video.play().catch(() => { });
         };
 
         video.addEventListener('canplay', handleCanPlay);
-        
+
         // Start playing
-        video.play().catch(() => {});
+        video.play().catch(() => { });
 
         return () => {
             cancelAnimationFrame(animationId);
@@ -138,17 +142,17 @@ const Welcome = () => {
     };
 
     return (
-        <section 
-            id="welcome" 
+        <section
+            id="welcome"
             className="min-h-screen flex items-start md:items-center justify-center pt-28 md:pt-0 relative overflow-hidden"
         >
             {/* Content */}
             <div className="relative z-10 text-center px-6 w-full mx-auto">
 
                 {/* Greeting - Small subtle text */}
-                <p 
+                <p
                     className="text-xs md:text-sm mb-2 relative z-20 font-normal tracking-widest uppercase transition-all duration-700 ease-out"
-                    style={{ 
+                    style={{
                         color: 'var(--text-muted)',
                         opacity: loaded ? 0.6 : 0,
                         transform: loaded ? 'translateY(0)' : 'translateY(20px)',
@@ -158,9 +162,9 @@ const Welcome = () => {
                 >
                     Hello, I'm
                 </p>
-                    
+
                 {/* Canvas-based Video Masked Name - THARIQ */}
-                <div 
+                <div
                     className="video-mask-container transition-all duration-1000 ease-out"
                     style={{
                         opacity: loaded ? 1 : 0,
@@ -168,22 +172,23 @@ const Welcome = () => {
                         transitionDelay: '300ms',
                     }}
                 >
-                    {/* Hidden video source */}
-                    <video 
+                    {/* Hidden video source — preload=none defers fetch until play() is called */}
+                    <video
                         ref={videoRef}
                         className="hidden-video"
-                        autoPlay 
-                        muted 
-                        loop 
+                        autoPlay
+                        muted
+                        loop
                         playsInline
+                        preload="none"
                         crossOrigin="anonymous"
                     >
                         <source src="/pasfoto/masking.mp4" type="video/mp4" />
                     </video>
-                    
-                    {/* Canvas for rendering video in text shape */}
-                    <canvas ref={canvasRef} className="video-canvas" />
-                    
+
+                    {/* Canvas for rendering video in text shape (accessible label) */}
+                    <canvas ref={canvasRef} className="video-canvas" aria-label="Thariq text displayed with video masking effect" role="img" />
+
                     {/* Fallback gradient text for canvas not supported */}
                     <noscript>
                         <h1 className="video-text-fallback">THARIQ</h1>
@@ -191,11 +196,11 @@ const Welcome = () => {
                 </div>
 
 
-                
+
                 {/* Full Name - Subtle but visible */}
-                <p 
+                <p
                     className="text-xs md:text-sm tracking-widest uppercase font-normal transition-all duration-700 ease-out"
-                    style={{ 
+                    style={{
                         color: 'var(--text-secondary)',
                         opacity: loaded ? 0.75 : 0,
                         transform: loaded ? 'translateY(0)' : 'translateY(20px)',
@@ -209,7 +214,7 @@ const Welcome = () => {
                 </p>
 
                 {/* Typing Animation - Clean without HTML tags */}
-                <div 
+                <div
                     className="flex items-center justify-center gap-1 mb-6 h-8 transition-all duration-700 ease-out"
                     style={{
                         opacity: loaded ? 1 : 0,
@@ -222,11 +227,11 @@ const Welcome = () => {
                         {displayText}<span style={{ opacity: showCursor ? 1 : 0, color: 'var(--accent-primary)' }}>|</span>
                     </span>
                 </div>
-                
+
 
 
                 {/* CTA Buttons */}
-                <div 
+                <div
                     className="flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 ease-out"
                     style={{
                         opacity: loaded ? 1 : 0,
@@ -234,20 +239,19 @@ const Welcome = () => {
                         transitionDelay: '800ms',
                     }}
                 >
-                    <button onClick={scrollToAbout}
+                    <a href="/projects"
                         className="group w-48 h-12 rounded-xl font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center gap-2"
-                        style={{ 
-                            background: 'var(--text-primary)', 
+                        style={{
+                            background: 'var(--text-primary)',
                             color: 'var(--bg-primary)',
                         }}
                     >
                         {t.welcome.exploreBtn}
-                        <ChevronDown size={18} className="group-hover:translate-y-1 transition-transform" />
-                    </button>
-                    <a href="/contact" 
+                    </a>
+                    <a href="/contact"
                         className="group w-48 h-12 rounded-xl font-semibold transition-all duration-300 hover:scale-105 flex items-center justify-center"
-                        style={{ 
-                            border: '1px solid var(--border-hover)', 
+                        style={{
+                            border: '1px solid var(--border-hover)',
                             color: 'var(--text-secondary)',
                             background: 'transparent',
                         }}
@@ -266,7 +270,7 @@ const Welcome = () => {
             </div>
 
             {/* Scroll Indicator */}
-            <div 
+            <div
                 className="absolute bottom-8 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 transition-all duration-700 ease-out"
                 style={{
                     opacity: loaded ? 0.5 : 0,

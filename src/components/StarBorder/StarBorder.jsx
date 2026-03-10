@@ -24,29 +24,38 @@ const StarBorder = ({
 
     let rotation = 0;
 
-    const resize = () => {
+    let cacheW = 0, cacheH = 0;
+
+    const updateDimensions = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      
+
       const dpr = window.devicePixelRatio || 1;
       const rect = parent.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      canvas.style.width = `${rect.width}px`;
-      canvas.style.height = `${rect.height}px`;
+      cacheW = rect.width;
+      cacheH = rect.height;
+
+      canvas.width = cacheW * dpr;
+      canvas.height = cacheH * dpr;
+      canvas.style.width = `${cacheW}px`;
+      canvas.style.height = `${cacheH}px`;
       ctx.scale(dpr, dpr);
     };
 
-    resize();
-    window.addEventListener('resize', resize);
+    const ro = new ResizeObserver(updateDimensions);
+    if (canvas.parentElement) {
+      ro.observe(canvas.parentElement);
+    } else {
+      window.addEventListener('resize', updateDimensions);
+    }
+    updateDimensions();
 
     const animate = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      
-      const rect = parent.getBoundingClientRect();
-      const w = rect.width;
-      const h = rect.height;
+
+      const w = cacheW;
+      const h = cacheH;
       const cx = w / 2;
       const cy = h / 2;
 
@@ -54,7 +63,7 @@ const StarBorder = ({
 
       // Create rotating gradient
       rotation += speed * 0.01;
-      
+
       const gradient = ctx.createConicGradient(rotation, cx, cy);
       gradientColors.forEach((color, i) => {
         gradient.addColorStop(i / gradientColors.length, color);
@@ -69,7 +78,7 @@ const StarBorder = ({
 
       const r = borderRadius;
       const offset = borderWidth / 2;
-      
+
       ctx.beginPath();
       ctx.moveTo(r + offset, offset);
       ctx.lineTo(w - r - offset, offset);
@@ -89,19 +98,19 @@ const StarBorder = ({
         const angle = rotation + (i * Math.PI / 2);
         const starX = cx + Math.cos(angle) * (Math.max(w, h) * 0.4);
         const starY = cy + Math.sin(angle) * (Math.max(w, h) * 0.4);
-        
+
         // Only draw if star is near the border
-        const isNearBorder = 
+        const isNearBorder =
           starX < borderWidth * 4 || starX > w - borderWidth * 4 ||
           starY < borderWidth * 4 || starY > h - borderWidth * 4;
-        
+
         if (isNearBorder || i % 2 === 0) {
           const pulse = 0.5 + Math.sin(time * 3 + i) * 0.5;
           const size = 3 + pulse * 2;
-          
+
           ctx.fillStyle = color;
           ctx.globalAlpha = pulse * 0.8;
-          
+
           // Draw 4-pointed star
           ctx.beginPath();
           ctx.moveTo(starX, starY - size);
@@ -110,7 +119,7 @@ const StarBorder = ({
           ctx.lineTo(starX - size * 0.3, starY);
           ctx.closePath();
           ctx.fill();
-          
+
           ctx.beginPath();
           ctx.moveTo(starX - size, starY);
           ctx.lineTo(starX, starY + size * 0.3);
@@ -118,7 +127,7 @@ const StarBorder = ({
           ctx.lineTo(starX, starY - size * 0.3);
           ctx.closePath();
           ctx.fill();
-          
+
           ctx.globalAlpha = 1;
         }
       }
@@ -129,7 +138,8 @@ const StarBorder = ({
     animate();
 
     return () => {
-      window.removeEventListener('resize', resize);
+      ro.disconnect();
+      window.removeEventListener('resize', updateDimensions);
       if (animationRef.current) {
         cancelAnimationFrame(animationRef.current);
       }

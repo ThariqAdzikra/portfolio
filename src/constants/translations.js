@@ -139,12 +139,12 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/KatalogUMKM',
                     demo: 'http://ftcalfadzjdr.ap-southeast-1.clawcloudrun.com/',
                     images: [
-                        '/projek/katalogUMKM/katalogUMKM1.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM2.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM3.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM4.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM5.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM6.jpeg'
+                        '/projek/katalogUMKM/katalogUMKM1.webp',
+                        '/projek/katalogUMKM/katalogUMKM2.webp',
+                        '/projek/katalogUMKM/katalogUMKM3.webp',
+                        '/projek/katalogUMKM/katalogUMKM4.webp',
+                        '/projek/katalogUMKM/katalogUMKM5.webp',
+                        '/projek/katalogUMKM/katalogUMKM6.webp'
                     ],
                     isRealProject: true,
                 },
@@ -157,11 +157,11 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/katalogLaptop',
                     demo: 'https://kataloglaptop.dpdns.org/',
                     images: [
-                        '/projek/katalogLaptop/katalogLaptop1.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop2.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop3.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop4.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop5.jpeg'
+                        '/projek/katalogLaptop/katalogLaptop1.webp',
+                        '/projek/katalogLaptop/katalogLaptop2.webp',
+                        '/projek/katalogLaptop/katalogLaptop3.webp',
+                        '/projek/katalogLaptop/katalogLaptop4.webp',
+                        '/projek/katalogLaptop/katalogLaptop5.webp'
                     ],
                     isRealProject: true,
                 },
@@ -174,8 +174,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/kualitasUdara',
                     demo: null,
                     images: [
-                        '/projek/monitoringKualiatasUdara/kualitasUdara1.jpeg',
-                        '/projek/monitoringKualiatasUdara/kualitasUdara2.jpeg'
+                        '/projek/monitoringKualiatasUdara/kualitasUdara1.webp',
+                        '/projek/monitoringKualiatasUdara/kualitasUdara2.webp'
                     ],
                     isRealProject: true,
                 },
@@ -188,14 +188,14 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/smartHydroponic',
                     demo: null,
                     images: [
-                        '/projek/sindro/smartHydroponic1.jpeg',
-                        '/projek/sindro/smartHydroponic2.jpeg',
-                        '/projek/sindro/smartHydroponic3.jpeg',
-                        '/projek/sindro/smartHydroponic4.jpeg',
-                        '/projek/sindro/smartHydroponic5.jpeg',
-                        '/projek/sindro/smartHydroponic6.jpeg',
-                        '/projek/sindro/smartHydroponic7.jpeg',
-                        '/projek/sindro/smartHydroponic8.jpeg'
+                        '/projek/sindro/smartHydroponic1.webp',
+                        '/projek/sindro/smartHydroponic2.webp',
+                        '/projek/sindro/smartHydroponic3.webp',
+                        '/projek/sindro/smartHydroponic4.webp',
+                        '/projek/sindro/smartHydroponic5.webp',
+                        '/projek/sindro/smartHydroponic6.webp',
+                        '/projek/sindro/smartHydroponic7.webp',
+                        '/projek/sindro/smartHydroponic8.webp'
                     ],
                     isRealProject: true,
                 },
@@ -208,14 +208,14 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/LifeQuest',
                     demo: null,
                     images: [
-                        '/projek/lifequest/lifequest1.png',
-                        '/projek/lifequest/lifequest2.png',
-                        '/projek/lifequest/lifequest3.jpeg',
-                        '/projek/lifequest/lifequest4.jpeg',
-                        '/projek/lifequest/lifequest5.jpeg',
-                        '/projek/lifequest/lifequest6.jpeg',
-                        '/projek/lifequest/lifequest7.jpeg',
-                        '/projek/lifequest/lifequest8.jpeg'
+                        '/projek/lifequest/lifequest1.webp',
+                        '/projek/lifequest/lifequest2.webp',
+                        '/projek/lifequest/lifequest3.webp',
+                        '/projek/lifequest/lifequest4.webp',
+                        '/projek/lifequest/lifequest5.webp',
+                        '/projek/lifequest/lifequest6.webp',
+                        '/projek/lifequest/lifequest7.webp',
+                        '/projek/lifequest/lifequest8.webp'
                     ],
                     isRealProject: true,
                 },
@@ -228,11 +228,11 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/BrainWash',
                     demo: null,
                     images: [
-                        '/projek/brainwash/brainwash1.jpeg',
-                        '/projek/brainwash/brainwash2.jpeg',
-                        '/projek/brainwash/brainwash3.jpeg',
-                        '/projek/brainwash/brainwash4.jpeg',
-                        '/projek/brainwash/brainwash5.jpeg'
+                        '/projek/brainwash/brainwash1.webp',
+                        '/projek/brainwash/brainwash2.webp',
+                        '/projek/brainwash/brainwash3.webp',
+                        '/projek/brainwash/brainwash4.webp',
+                        '/projek/brainwash/brainwash5.webp'
                     ],
                     isRealProject: true,
                 },
@@ -245,9 +245,9 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/Airmap',
                     demo: null,
                     images: [
-                        '/projek/airmap/airmap1.jpeg',
-                        '/projek/airmap/airmap2.jpeg',
-                        '/projek/airmap/airmap3.jpeg'
+                        '/projek/airmap/airmap1.webp',
+                        '/projek/airmap/airmap2.webp',
+                        '/projek/airmap/airmap3.webp'
                     ],
                     isRealProject: true,
                 },
@@ -260,9 +260,9 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/project5miliyar',
                     demo: null,
                     images: [
-                        '/projek/biodata/biodata1.png',
-                        '/projek/biodata/biodata2.png',
-                        '/projek/biodata/biodata3.png'
+                        '/projek/biodata/biodata1.webp',
+                        '/projek/biodata/biodata2.webp',
+                        '/projek/biodata/biodata3.webp'
                     ],
                     isRealProject: true,
                 },
@@ -275,10 +275,10 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/TebakAngka',
                     demo: null,
                     images: [
-                        '/projek/tebakangka/tebakangka1.png',
-                        '/projek/tebakangka/tebakangka2.png',
-                        '/projek/tebakangka/tebakangka3.png',
-                        '/projek/tebakangka/tebakangka4.png'
+                        '/projek/tebakangka/tebakangka1.webp',
+                        '/projek/tebakangka/tebakangka2.webp',
+                        '/projek/tebakangka/tebakangka3.webp',
+                        '/projek/tebakangka/tebakangka4.webp'
                     ],
                     isRealProject: true,
                 },
@@ -291,8 +291,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/Bioskop',
                     demo: null,
                     images: [
-                        '/projek/bioskop/biskop1.png',
-                        '/projek/bioskop/biskop2.png'
+                        '/projek/bioskop/biskop1.webp',
+                        '/projek/bioskop/biskop2.webp'
                     ],
                     isRealProject: true,
                 },
@@ -305,8 +305,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/kasir',
                     demo: null,
                     images: [
-                        '/projek/kasir/kasir1.png',
-                        '/projek/kasir/kasir2.png'
+                        '/projek/kasir/kasir1.webp',
+                        '/projek/kasir/kasir2.webp'
                     ],
                     isRealProject: true,
                 },
@@ -535,12 +535,12 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/KatalogUMKM',
                     demo: 'http://ftcalfadzjdr.ap-southeast-1.clawcloudrun.com/',
                     images: [
-                        '/projek/katalogUMKM/katalogUMKM1.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM2.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM3.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM4.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM5.jpeg',
-                        '/projek/katalogUMKM/katalogUMKM6.jpeg'
+                        '/projek/katalogUMKM/katalogUMKM1.webp',
+                        '/projek/katalogUMKM/katalogUMKM2.webp',
+                        '/projek/katalogUMKM/katalogUMKM3.webp',
+                        '/projek/katalogUMKM/katalogUMKM4.webp',
+                        '/projek/katalogUMKM/katalogUMKM5.webp',
+                        '/projek/katalogUMKM/katalogUMKM6.webp'
                     ],
                     isRealProject: true,
                 },
@@ -553,11 +553,11 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/katalogLaptop',
                     demo: 'https://kataloglaptop.dpdns.org/',
                     images: [
-                        '/projek/katalogLaptop/katalogLaptop1.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop2.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop3.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop4.jpeg',
-                        '/projek/katalogLaptop/katalogLaptop5.jpeg'
+                        '/projek/katalogLaptop/katalogLaptop1.webp',
+                        '/projek/katalogLaptop/katalogLaptop2.webp',
+                        '/projek/katalogLaptop/katalogLaptop3.webp',
+                        '/projek/katalogLaptop/katalogLaptop4.webp',
+                        '/projek/katalogLaptop/katalogLaptop5.webp'
                     ],
                     isRealProject: true,
                 },
@@ -570,8 +570,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/kualitasUdara',
                     demo: null,
                     images: [
-                        '/projek/monitoringKualiatasUdara/kualitasUdara1.jpeg',
-                        '/projek/monitoringKualiatasUdara/kualitasUdara2.jpeg'
+                        '/projek/monitoringKualiatasUdara/kualitasUdara1.webp',
+                        '/projek/monitoringKualiatasUdara/kualitasUdara2.webp'
                     ],
                     isRealProject: true,
                 },
@@ -584,14 +584,14 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/smartHydroponic',
                     demo: null,
                     images: [
-                        '/projek/sindro/smartHydroponic1.jpeg',
-                        '/projek/sindro/smartHydroponic2.jpeg',
-                        '/projek/sindro/smartHydroponic3.jpeg',
-                        '/projek/sindro/smartHydroponic4.jpeg',
-                        '/projek/sindro/smartHydroponic5.jpeg',
-                        '/projek/sindro/smartHydroponic6.jpeg',
-                        '/projek/sindro/smartHydroponic7.jpeg',
-                        '/projek/sindro/smartHydroponic8.jpeg'
+                        '/projek/sindro/smartHydroponic1.webp',
+                        '/projek/sindro/smartHydroponic2.webp',
+                        '/projek/sindro/smartHydroponic3.webp',
+                        '/projek/sindro/smartHydroponic4.webp',
+                        '/projek/sindro/smartHydroponic5.webp',
+                        '/projek/sindro/smartHydroponic6.webp',
+                        '/projek/sindro/smartHydroponic7.webp',
+                        '/projek/sindro/smartHydroponic8.webp'
                     ],
                     isRealProject: true,
                 },
@@ -604,14 +604,14 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/LifeQuest',
                     demo: null,
                     images: [
-                        '/projek/lifequest/lifequest1.png',
-                        '/projek/lifequest/lifequest2.png',
-                        '/projek/lifequest/lifequest3.jpeg',
-                        '/projek/lifequest/lifequest4.jpeg',
-                        '/projek/lifequest/lifequest5.jpeg',
-                        '/projek/lifequest/lifequest6.jpeg',
-                        '/projek/lifequest/lifequest7.jpeg',
-                        '/projek/lifequest/lifequest8.jpeg'
+                        '/projek/lifequest/lifequest1.webp',
+                        '/projek/lifequest/lifequest2.webp',
+                        '/projek/lifequest/lifequest3.webp',
+                        '/projek/lifequest/lifequest4.webp',
+                        '/projek/lifequest/lifequest5.webp',
+                        '/projek/lifequest/lifequest6.webp',
+                        '/projek/lifequest/lifequest7.webp',
+                        '/projek/lifequest/lifequest8.webp'
                     ],
                     isRealProject: true,
                 },
@@ -624,11 +624,11 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/BrainWash',
                     demo: null,
                     images: [
-                        '/projek/brainwash/brainwash1.jpeg',
-                        '/projek/brainwash/brainwash2.jpeg',
-                        '/projek/brainwash/brainwash3.jpeg',
-                        '/projek/brainwash/brainwash4.jpeg',
-                        '/projek/brainwash/brainwash5.jpeg'
+                        '/projek/brainwash/brainwash1.webp',
+                        '/projek/brainwash/brainwash2.webp',
+                        '/projek/brainwash/brainwash3.webp',
+                        '/projek/brainwash/brainwash4.webp',
+                        '/projek/brainwash/brainwash5.webp'
                     ],
                     isRealProject: true,
                 },
@@ -641,9 +641,9 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/Airmap',
                     demo: null,
                     images: [
-                        '/projek/airmap/airmap1.jpeg',
-                        '/projek/airmap/airmap2.jpeg',
-                        '/projek/airmap/airmap3.jpeg'
+                        '/projek/airmap/airmap1.webp',
+                        '/projek/airmap/airmap2.webp',
+                        '/projek/airmap/airmap3.webp'
                     ],
                     isRealProject: true,
                 },
@@ -656,9 +656,9 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/project5miliyar',
                     demo: null,
                     images: [
-                        '/projek/biodata/biodata1.png',
-                        '/projek/biodata/biodata2.png',
-                        '/projek/biodata/biodata3.png'
+                        '/projek/biodata/biodata1.webp',
+                        '/projek/biodata/biodata2.webp',
+                        '/projek/biodata/biodata3.webp'
                     ],
                     isRealProject: true,
                 },
@@ -671,10 +671,10 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/TebakAngka',
                     demo: null,
                     images: [
-                        '/projek/tebakangka/tebakangka1.png',
-                        '/projek/tebakangka/tebakangka2.png',
-                        '/projek/tebakangka/tebakangka3.png',
-                        '/projek/tebakangka/tebakangka4.png'
+                        '/projek/tebakangka/tebakangka1.webp',
+                        '/projek/tebakangka/tebakangka2.webp',
+                        '/projek/tebakangka/tebakangka3.webp',
+                        '/projek/tebakangka/tebakangka4.webp'
                     ],
                     isRealProject: true,
                 },
@@ -687,8 +687,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/Bioskop',
                     demo: null,
                     images: [
-                        '/projek/bioskop/biskop1.png',
-                        '/projek/bioskop/biskop2.png'
+                        '/projek/bioskop/biskop1.webp',
+                        '/projek/bioskop/biskop2.webp'
                     ],
                     isRealProject: true,
                 },
@@ -701,8 +701,8 @@ export const translations = {
                     github: 'https://github.com/ThariqAdzikra/kasir',
                     demo: null,
                     images: [
-                        '/projek/kasir/kasir1.png',
-                        '/projek/kasir/kasir2.png'
+                        '/projek/kasir/kasir1.webp',
+                        '/projek/kasir/kasir2.webp'
                     ],
                     isRealProject: true,
                 },
